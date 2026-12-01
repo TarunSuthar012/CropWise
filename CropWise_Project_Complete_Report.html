@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CropWise / BeejRakshak - Complete Project Report</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #17231d; line-height: 1.42; font-size: 10.5pt; }
+  h1 { color: #075e44; font-size: 29pt; margin: 0 0 8px; }
+  h2 { color: #075e44; font-size: 18pt; border-bottom: 1.5px solid #79b69a; padding-bottom: 5px; margin: 18px 0 8px; break-after: avoid; }
+  h3 { color: #14795c; font-size: 13pt; margin: 12px 0 5px; break-after: avoid; }
+  h4 { margin: 8px 0 4px; }
+  p { margin: 4px 0 8px; }
+  ul, ol { margin: 5px 0 8px 18px; padding-left: 12px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; break-inside: avoid; }
+  th { background: #075e44; color: white; text-align: left; padding: 6px; }
+  td { border: 1px solid #cbd8d1; padding: 5px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f7f5; }
+  code { background: #edf3ef; border-radius: 3px; padding: 1px 4px; font-family: Consolas, monospace; font-size: 9pt; }
+  pre { background: #10251b; color: #d7eee2; padding: 10px; border-radius: 5px; overflow: hidden; white-space: pre-wrap; font-size: 8.8pt; break-inside: avoid; }
+  .cover { min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .brand { margin-top: 55mm; }
+  .subtitle { color: #64746b; font-size: 15pt; }
+  .cover-meta { border-top: 2px solid #075e44; padding-top: 12px; color: #4e5d55; }
+  .section { page-break-before: always; }
+  .toc a { color: #075e44; text-decoration: none; }
+  .toc td { border: none; border-bottom: 1px dotted #aab8b0; background: transparent; }
+  .tag { display: inline-block; background: #dff2e8; color: #075e44; border-radius: 12px; padding: 2px 8px; margin: 2px 3px 2px 0; font-size: 8.5pt; }
+  .diagram { background: #f5f8f6; border: 1px solid #b7cabc; border-radius: 7px; padding: 10px; margin: 8px 0 12px; break-inside: avoid; text-align: center; }
+  svg { max-width: 100%; height: auto; }
+  .box { border-left: 4px solid #249a72; background: #f2f8f5; padding: 7px 10px; margin: 8px 0; break-inside: avoid; }
+  .warning { border-left: 4px solid #c17b24; background: #fff8eb; }
+  .small { font-size: 8.8pt; color: #526259; }
+  .endpoint { font-family: Consolas, monospace; color: #075e44; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid #bdd0c4; border-radius: 6px; padding: 9px; break-inside: avoid; }
+  .footer-note { margin-top: 24px; border-top: 1px solid #b8c7be; padding-top: 6px; font-size: 8.5pt; color: #66756d; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand">
+    <div class="tag">End-to-end agricultural intelligence platform</div>
+    <h1>CropWise / BeejRakshak</h1>
+    <div class="subtitle">Complete Technical Project Report</div>
+    <p style="font-size:13pt">Architecture, file structure, working mechanisms, APIs, data flows, AI/ML models, deployment and operations</p>
+  </div>
+  <div class="cover-meta">
+    <strong>Project root:</strong> <code>E:\Capstone_Project\CP</code><br>
+    <strong>Report date:</strong> 1 December 2026<br>
+    <strong>Primary application:</strong> React web client + FastAPI AI/ML backend<br>
+    <strong>Secondary application:</strong> React Native / Expo mobile client<br>
+    <strong>Additional pipeline:</strong> Sentinel-1 SAR anomaly processing
+  </div>
+</div>
+
+<div class="section">
+<h2>Table of Contents</h2>
+<table class="toc">
+  <tr><td>1. Executive Summary</td><td>1</td></tr>
+  <tr><td>2. System Architecture</td><td>2</td></tr>
+  <tr><td>3. Complete Repository File Structure</td><td>4</td></tr>
+  <tr><td>4. Web Application</td><td>8</td></tr>
+  <tr><td>5. Authentication, Profile and Database</td><td>10</td></tr>
+  <tr><td>6. Unified AI/ML Backend</td><td>12</td></tr>
+  <tr><td>7. Leaf Disease Detection</td><td>14</td></tr>
+  <tr><td>8. Mandi Price and Arbitrage Intelligence</td><td>16</td></tr>
+  <tr><td>9. Fertilizer Recommendation Engine</td><td>18</td></tr>
+  <tr><td>10. Government Schemes and PMFBY Claims</td><td>20</td></tr>
+  <tr><td>11. Crop Yield Prediction</td><td>22</td></tr>
+  <tr><td>12. Weather, Voice and Translation</td><td>24</td></tr>
+  <tr><td>13. Mobile Application</td><td>25</td></tr>
+  <tr><td>14. SAR Satellite Pipeline</td><td>27</td></tr>
+  <tr><td>15. API and Routing Reference</td><td>29</td></tr>
+  <tr><td>16. Running, Building and Deployment</td><td>32</td></tr>
+  <tr><td>17. Data, Security and Reliability</td><td>34</td></tr>
+  <tr><td>18. Testing and Current Status</td><td>36</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>1. Executive Summary</h2>
+<p><strong>CropWise (BeejRakshak)</strong> is a multi-platform agricultural decision-support system for Indian farmers. It combines an interactive React web interface, an Expo/React Native mobile app, and Python/FastAPI intelligence services. The system provides weather and field context, mandi price forecasts, spatial and temporal arbitrage, fertilizer recommendations, government scheme matching, crop yield estimation, plant disease diagnosis, voice interaction, translation, and satellite-based field anomaly processing.</p>
+
+<div class="columns">
+  <div class="card"><h3>Primary Users</h3><ul><li>Individual farmers</li><li>FPO officers / administrators</li><li>Farmers seeking scheme and claim guidance</li></ul></div>
+  <div class="card"><h3>Main Outputs</h3><ul><li>Best mandi and sell/wait decision</li><li>Crop disease diagnosis and treatment</li><li>District-aware NPK plan</li><li>Yield estimate and scheme matches</li></ul></div>
+</div>
+
+<h3>Technology summary</h3>
+<table>
+  <tr><th>Area</th><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Web UI</td><td>React 18, Vite 8, React Router 7, Tailwind CSS</td><td>Responsive farmer dashboard and administration views</td></tr>
+  <tr><td>Mobile</td><td>React Native 0.73, Expo SDK 50</td><td>Android, iOS and web companion application</td></tr>
+  <tr><td>Backend</td><td>Python, FastAPI, Uvicorn, Pydantic</td><td>Unified HTTP API and mounted service modules</td></tr>
+  <tr><td>ML</td><td>XGBoost, scikit-learn, pandas, PyTorch, Transformers</td><td>Forecasting, classification and crop yield estimation</td></tr>
+  <tr><td>Database</td><td>Supabase/PostgreSQL/PostgREST, optional PostGIS</td><td>Farmer profiles, registrations and SAR field features</td></tr>
+  <tr><td>External services</td><td>Open-Meteo/OpenWeather, Google Translate, Google Earth Engine</td><td>Weather, translation and satellite observations</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>2. System Architecture</h2>
+<div class="diagram">
+<svg viewBox="0 0 1000 520" role="img" aria-label="Overall system architecture">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3a8063"/></marker></defs>
+  <rect x="20" y="20" width="260" height="170" rx="12" fill="#dff2e8" stroke="#075e44"/>
+  <text x="150" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#075e44">Presentation</text>
+  <text x="150" y="82" text-anchor="middle" font-size="16">React Web App</text>
+  <text x="150" y="112" text-anchor="middle" font-size="14">Login · Dashboard · Voice</text>
+  <text x="150" y="138" text-anchor="middle" font-size="14">Farmer / Officer views</text>
+  <rect x="20" y="210" width="260" height="150" rx="12" fill="#e9f3ee" stroke="#075e44"/>
+  <text x="150" y="238" text-anchor="middle" font-size="20" font-weight="700" fill="#075e44">Mobile</text>
+  <text x="150" y="270" text-anchor="middle" font-size="16">React Native / Expo</text>
+  <text x="150" y="300" text-anchor="middle" font-size="14">Expo camera · gallery · tabs</text>
+  <rect x="370" y="95" width="280" height="240" rx="12" fill="#fff2d9" stroke="#b47b25"/>
+  <text x="510" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#755016">Unified API</text>
+  <text x="510" y="160" text-anchor="middle" font-size="16">FastAPI · port 8001</text>
+  <rect x="395" y="175" width="230" height="28" rx="5" fill="#fff" stroke="#c49a59"/><text x="510" y="194" text-anchor="middle" font-size="13">Mandi · Fertilizer · Schemes</text>
+  <rect x="395" y="211" width="230" height="28" rx="5" fill="#fff" stroke="#c49a59"/><text x="510" y="230" text-anchor="middle" font-size="13">Disease · Yield</text>
+  <rect x="395" y="247" width="230" height="28" rx="5" fill="#fff" stroke="#c49a59"/><text x="510" y="266" text-anchor="middle" font-size="13">CORS · health · Swagger</text>
+  <rect x="740" y="20" width="240" height="140" rx="12" fill="#e7edf8" stroke="#47669c"/>
+  <text x="860" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#47669c">Data / External</text>
+  <text x="860" y="78" text-anchor="middle" font-size="14">Supabase · PostgreSQL</text>
+  <text x="860" y="106" text-anchor="middle" font-size="14">Open-Meteo · Weather</text>
+  <text x="860" y="134" text-anchor="middle" font-size="14">Google Translate</text>
+  <rect x="740" y="235" width="240" height="155" rx="12" fill="#ece9f7" stroke="#695a9c"/>
+  <text x="860" y="263" text-anchor="middle" font-size="18" font-weight="700" fill="#695a9c">ML / Models</text>
+  <text x="860" y="294" text-anchor="middle" font-size="14">ViT image pipeline</text>
+  <text x="860" y="322" text-anchor="middle" font-size="14">XGBoost mandi models</text>
+  <text x="860" y="350" text-anchor="middle" font-size="14">Yield and fertilizer rules</text>
+  <text x="860" y="378" text-anchor="middle" font-size="14">Scheme JSON + PDF</text>
+  <rect x="370" y="390" width="280" height="100" rx="12" fill="#edf5dd" stroke="#728c35"/>
+  <text x="510" y="418" text-anchor="middle" font-size="18" font-weight="700" fill="#728c35">SAR Pipeline</text>
+  <text x="510" y="447" text-anchor="middle" font-size="14">GEE → PostGIS → anomaly rules</text>
+  <text x="510" y="473" text-anchor="middle" font-size="14">PostgreSQL `sar_features`</text>
+  <line x1="280" y1="105" x2="370" y2="150" stroke="#3a8063" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="280" y1="285" x2="370" y2="235" stroke="#3a8063" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="650" y1="150" x2="740" y2="90" stroke="#3a8063" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="650" y1="215" x2="740" y2="300" stroke="#3a8063" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="510" y1="335" x2="510" y2="390" stroke="#3a8063" stroke-width="3" marker-end="url(#a)"/>
+</svg>
+</div>
+
+<h3>Request-flow explanation</h3>
+<ol>
+  <li>The web browser or mobile app sends an HTTP request to a Vite/Expo API route or directly to the FastAPI origin.</li>
+  <li>Vite proxies feature calls to the unified API: <code>/mandi-api</code>, <code>/disease-api</code>, <code>/schemes-api</code>, <code>/yield-api</code> and <code>/tts-api</code>.</li>
+  <li>The unified <code>AIML/main.py</code> application mounts the mandi sub-app and scheme sub-app, and includes fertilizer/disease/yield routers.</li>
+  <li>The selected module loads local data or a trained artifact, processes the request and returns JSON, PDF bytes or a public PDF URL.</li>
+  <li>Supabase/PostgreSQL supplies persistent identity and farmer profile data; external APIs supply weather or satellite observations.</li>
+</ol>
+</div>
+
+<div class="section">
+<h2>3. Complete Repository File Structure</h2>
+<p>The structure below includes project source, configuration, models, datasets and documentation while intentionally excluding <code>node_modules</code>, virtual environments, cache folders and build dependency internals.</p>
+<pre>
+Capstone_Project/
+└── CP/
+    ├── package.json                 # Monorepo scripts and concurrently dependency
+    ├── run-servers.bat              # Windows web/API one-click launcher
+    ├── README.md                    # Installation and feature documentation
+    ├── .env.example                 # Root environment-variable template
+    ├── CropWise_Project_Complete_Report.html
+    ├── CropWise_Project_Complete_Report.pdf
+
+    ├── client/                      # React web application
+    │   ├── package.json
+    │   ├── vite.config.js           # Dev server, port and API proxies
+    │   ├── tailwind.config.js
+    │   ├── postcss.config.js
+    │   ├── vercel.json
+    │   ├── index.html
+    │   ├── README.md
+    │   ├── public/tea.png
+    │   └── src/
+    │       ├── App.jsx              # Route guard and application shell
+    │       ├── main.jsx             # React DOM entry point
+    │       ├── index.css
+    │       ├── seed-farmers.json
+    │       ├── hooks/useAuth.js
+    │       ├── lib/
+    │       │   ├── supabase.js
+    │       │   ├── registration.js
+    │       │   ├── localDb.js
+    │       │   ├── farmWeather.js
+    │       │   ├── mandi-api.js
+    │       │   ├── api.js
+    │       │   └── schemes-api.js
+    │       ├── pages/
+    │       │   ├── Login.jsx
+    │       │   ├── Registration.jsx
+    │       │   ├── Dashboard.jsx
+    │       │   ├── Profile.jsx
+    │       │   └── OfficerView.jsx
+    │       ├── components/
+    │       │   ├── DiseaseScan.jsx
+    │       │   ├── FertilizerAdvisor.jsx
+    │       │   ├── GovernmentSchemes.jsx
+    │       │   └── VoiceAssistant/
+    │       │       ├── ChatBubble.jsx
+    │       │       └── VoiceAssistantWidget.jsx
+    │       └── translation/
+    │           ├── GoogleTranslateWidget.jsx
+    │           ├── TranslateMenu.jsx
+    │           └── TranslationProvider.jsx
+
+    ├── mobile/                      # React Native / Expo companion app
+    │   ├── App.js
+    │   ├── app.config.js
+    │   ├── app.json
+    │   ├── babel.config.js
+    │   ├── eas.json
+    │   ├── package.json
+    │   ├── README.md
+    │   ├── assets/
+    │   └── src/
+    │       ├── theme.js
+    │       ├── navigation/
+    │       ├── context/
+    │       ├── screens/
+    │       ├── components/
+    │       └── lib/
+
+    ├── AIML/                        # Unified backend
+    │   ├── main.py                  # Master FastAPI application
+    │   ├── officer_view.py
+    │   ├── requirements.txt
+    │   ├── pyproject.toml
+    │   ├── uv.lock
+    │   ├── README.md
+    │   ├── test_api_e2e.py
+    │   ├── test_dynamic_inputs.py
+    │   ├── test_unified_api.py
+    │   ├── disease_detection/
+    │   │   ├── __init__.py
+    │   │   └── predict.py
+    │   ├── ml/
+    │   │   ├── __init__.py
+    │   │   ├── fertilizer_router.py
+    │   │   └── gujarat_districts.csv
+    │   ├── mandi_intelligence/
+    │   │   ├── api/main.py, api/ml_api.py
+    │   │   ├── core/insight_generator.py
+    │   │   ├── core/profit_calculator.py
+    │   │   ├── ml_arbitrage/arbitrage_engine.py
+    │   │   ├── ml_arbitrage/data_loader.py
+    │   │   ├── ml_arbitrage/distance_calculator.py
+    │   │   ├── ml_arbitrage/price_predictor.py
+    │   │   ├── dataset/commodity_price.csv
+    │   │   ├── ml_arbitrage/models/*.pkl
+    │   │   └── training, testing and guide scripts
+    │   ├── scrapbot/
+    │   │   ├── src/main.py
+    │   │   ├── src/claim_generator.py
+    │   │   ├── src/scheme_matcher.py
+    │   │   ├── src/scheme_scraper.py
+    │   │   ├── src/schemes_db.json
+    │   │   └── static/*.pdf
+    │   └── yield_service/
+    │       ├── app.py
+    │       ├── train.py
+    │       ├── test_api.py
+    │       ├── requirements.txt
+    │       └── artifacts/
+    │           ├── yield_model.joblib
+    │           ├── metrics.json
+    │           └── known_values.json
+
+    ├── CropWise-Ai/
+    │   ├── test_model.py
+    │   └── test_leaf.JPG
+
+    ├── sar_processing/
+    │   ├── README.md
+    │   ├── config.py
+    │   ├── db.py
+    │   ├── gee_client.py
+    │   ├── feature_extractor.py
+    │   ├── anomaly_detection.py
+    │   ├── worker.py
+    │   ├── bootstrap_db.py
+    │   ├── seed_sample.py
+    │   ├── main.py
+    │   ├── pyproject.toml
+    │   └── uv.lock
+
+    └── docs/
+        ├── registration-table.sql
+        └── _ref_pages/p43...p68.png
+</pre>
+</div>
+
+<div class="section">
+<h2>4. Web Application</h2>
+<h3>Entry and routing</h3>
+<p><code>client/src/main.jsx</code> starts React. <code>App.jsx</code> wraps pages in <code>TranslationProvider</code>, uses lazy-loaded route components and applies guards based on the local session and completed registration.</p>
+<table>
+  <tr><th>Route</th><th>Purpose</th><th>Access condition</th></tr>
+  <tr><td><code>/login</code></td><td>Mobile-number login / demo entry</td><td>No active session</td></tr>
+  <tr><td><code>/registration</code></td><td>Farmer onboarding and farm profile</td><td>Session exists; registration incomplete</td></tr>
+  <tr><td><code>/dashboard</code></td><td>Unified farmer dashboard</td><td>Session exists; registration complete</td></tr>
+  <tr><td><code>/profile</code></td><td>Edit stored farmer profile</td><td>Registered session</td></tr>
+  <tr><td><code>/officer-view</code></td><td>FPO / officer command center</td><td>Registered session</td></tr>
+  <tr><td>All other routes</td><td>Redirect to login</td><td>Route guard</td></tr>
+</table>
+
+<h3>Dashboard navigation</h3>
+<div class="columns">
+  <div class="card"><ul><li>Overview</li><li>Weather</li><li>Mandi Prices</li><li>Crop Advisory</li><li>Fertilizer Plan</li></ul></div>
+  <div class="card"><ul><li>Disease Scan</li><li>Government Schemes</li><li>Alert System</li><li>Adaptive Calendar</li></ul></div>
+</div>
+
+<h3>Frontend component responsibilities</h3>
+<table>
+  <tr><th>File</th><th>Responsibility</th></tr>
+  <tr><td><code>pages/Dashboard.jsx</code></td><td>Navigation sidebar, active tab state, profile loading and dashboard feature containers.</td></tr>
+  <tr><td><code>components/DiseaseScan.jsx</code></td><td>Image/file capture UI, upload to the disease API, diagnosis and treatment display.</td></tr>
+  <tr><td><code>components/FertilizerAdvisor.jsx</code></td><td>Collects crop, season, district, area, NDVI and rainfall; renders NPK and schedule.</td></tr>
+  <tr><td><code>components/GovernmentSchemes.jsx</code></td><td>Loads scheme matches and generates PMFBY claim documents.</td></tr>
+  <tr><td><code>components/VoiceAssistant/*</code></td><td>Speech interaction and in-page navigation through custom browser events.</td></tr>
+  <tr><td><code>translation/*</code></td><td>Google Translate provider/menu integration.</td></tr>
+</table>
+
+<h3>Responsive and resilience design</h3>
+<ul>
+  <li>Desktop sidebar and mobile overlay navigation adapt to screen size.</li>
+  <li>Lazy-loaded route and voice modules reduce initial JavaScript load.</li>
+  <li>The app has a local browser database fallback, allowing demo operation without Supabase.</li>
+  <li>Plant disease and API-backed features use loading states and graceful fallback behavior where implemented.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>5. Authentication, Profile and Database</h2>
+<h3>Authentication mechanism</h3>
+<p><code>useAuth.js</code> does not rely on Supabase Auth for its local demo mode. It reads a browser-local session containing a farmer ID, name and mobile number. <code>refresh()</code> determines whether registration is complete, and <code>signOut()</code> removes the session.</p>
+<div class="diagram">
+<svg viewBox="0 0 900 170" role="img" aria-label="Authentication and registration flow">
+  <rect x="15" y="35" width="150" height="75" rx="8" fill="#dff2e8" stroke="#075e44"/><text x="90" y="67" text-anchor="middle" font-size="16" font-weight="700">Login</text><text x="90" y="92" text-anchor="middle" font-size="13">name + mobile</text>
+  <rect x="215" y="35" width="150" height="75" rx="8" fill="#fff2d9" stroke="#b47b25"/><text x="290" y="67" text-anchor="middle" font-size="16" font-weight="700">localSession</text><text x="290" y="92" text-anchor="middle" font-size="13">localStorage</text>
+  <rect x="415" y="35" width="150" height="75" rx="8" fill="#e7edf8" stroke="#47669c"/><text x="490" y="67" text-anchor="middle" font-size="16" font-weight="700">Registration</text><text x="490" y="92" text-anchor="middle" font-size="13">farm profile</text>
+  <rect x="615" y="35" width="150" height="75" rx="8" fill="#edf5dd" stroke="#728c35"/><text x="690" y="67" text-anchor="middle" font-size="16" font-weight="700">Dashboard</text><text x="690" y="92" text-anchor="middle" font-size="13">personalized UI</text>
+  <line x1="165" y1="72" x2="215" y2="72" stroke="#3a8063" stroke-width="3"/><line x1="365" y1="72" x2="415" y2="72" stroke="#3a8063" stroke-width="3"/><line x1="565" y1="72" x2="615" y2="72" stroke="#3a8063" stroke-width="3"/>
+</svg>
+</div>
+
+<h3>Supabase configuration</h3>
+<p>The frontend reads <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>. <code>isSupabaseConfigured()</code> rejects blank values and placeholder credentials. If not configured, the project creates a local-development client placeholder and provides an actionable setup warning; browser storage provides the demo fallback.</p>
+
+<h3>Database tables</h3>
+<table>
+  <tr><th>Table</th><th>Important fields</th><th>Purpose</th></tr>
+  <tr><td><code>farmers</code></td><td>id, name, mobile, created_at</td><td>Unique farmer identity and login lookup</td></tr>
+  <tr><td><code>registrations</code></td><td>user_id, Aadhaar, language, village, district, state, coordinates, land area, crop, stage, consent</td><td>Persistent farm profile and personalization</td></tr>
+</table>
+<p>The registration SQL creates both tables, enables RLS, allows policies, and maintains <code>updated_at</code> automatically.</p>
+</div>
+
+<div class="section">
+<h2>6. Unified AI/ML Backend</h2>
+<h3>Master application</h3>
+<p><code>AIML/main.py</code> creates the BeejRakshak FastAPI application on port 8001. It configures CORS for approved local and Vercel origins, mounts sub-applications and manually starts the mandi startup routine because mounted FastAPI applications do not automatically execute startup events.</p>
+<table>
+  <tr><th>Module</th><th>Mount or route</th><th>Implementation</th></tr>
+  <tr><td>Mandi intelligence</td><td><code>/mandi</code>; aliases <code>/mandis</code>, <code>/response</code>, <code>/respond</code></td><td>Mounted sub-app with startup-loaded data and models</td></tr>
+  <tr><td>Government schemes</td><td><code>/schemes</code></td><td>Mounted sub-app for recommendations and claims</td></tr>
+  <tr><td>Crop yield</td><td><code>/yield</code></td><td>Mounted render-ready FastAPI service</td></tr>
+  <tr><td>Fertilizer</td><td><code>/api/fertilizer/recommend</code></td><td>Included FastAPI router</td></tr>
+  <tr><td>Disease</td><td><code>/disease</code></td><td>Included multipart-upload router</td></tr>
+  <tr><td>Health</td><td><code>/health</code>, <code>/mandi-health</code></td><td>Operational status endpoints</td></tr>
+</table>
+
+<h3>Graceful degradation</h3>
+<p>Optional modules are loaded inside try/except blocks. The root API remains operational if disease weights, scheme dependencies or yield artifacts fail to load. The schemes fallback can still use <code>scheme_matcher.py</code> when the full scrapbot sub-app is unavailable.</p>
+
+<h3>Dependencies</h3>
+<p>FastAPI, Uvicorn and Pydantic support HTTP services. Pandas and XGBoost provide data/ML logic. Pillow handles images. PyTorch, torchvision and Hugging Face Transformers support the ViT leaf classifier. Optional scheme PDF support is supplied by the scrapbot environment/dependencies.</p>
+</div>
+
+<div class="section">
+<h2>7. Leaf Disease Detection</h2>
+<h3>Model pipeline</h3>
+<p><code>AIML/disease_detection/predict.py</code> uses the Hugging Face Vision Transformer model <code>kimcomehome/plantvillage-vit-leaf-disease</code>, configurable through <code>CROPWISE_DISEASE_MODEL</code>. It accepts a multipart image upload at <code>/disease/predict</code>, validates MIME type and size, converts the image to RGB and evaluates it in a model pipeline.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 900 180" role="img" aria-label="Leaf disease processing pipeline">
+  <rect x="10" y="45" width="130" height="75" rx="8" fill="#dff2e8" stroke="#075e44"/><text x="75" y="73" text-anchor="middle" font-size="15" font-weight="700">Leaf Image</text><text x="75" y="98" text-anchor="middle" font-size="12">camera/upload</text>
+  <rect x="180" y="45" width="150" height="75" rx="8" fill="#fff2d9" stroke="#b47b25"/><text x="255" y="73" text-anchor="middle" font-size="15" font-weight="700">Preprocessing</text><text x="255" y="98" text-anchor="middle" font-size="12">PIL · RGB</text>
+  <rect x="370" y="45" width="150" height="75" rx="8" fill="#e7edf8" stroke="#47669c"/><text x="445" y="73" text-anchor="middle" font-size="15" font-weight="700">ViT Pipeline</text><text x="445" y="98" text-anchor="middle" font-size="12">38 classes</text>
+  <rect x="560" y="45" width="150" height="75" rx="8" fill="#edf5dd" stroke="#728c35"/><text x="635" y="73" text-anchor="middle" font-size="15" font-weight="700">Label Parser</text><text x="635" y="98" text-anchor="middle" font-size="12">crop + condition</text>
+  <rect x="750" y="45" width="140" height="75" rx="8" fill="#f3ece2" stroke="#9a7847"/><text x="820" y="73" text-anchor="middle" font-size="15" font-weight="700">Treatment</text><text x="820" y="98" text-anchor="middle" font-size="12">4 action tiers</text>
+  <line x1="140" y1="82" x2="180" y2="82" stroke="#3a8063" stroke-width="3"/><line x1="330" y1="82" x2="370" y2="82" stroke="#3a8063" stroke-width="3"/><line x1="520" y1="82" x2="560" y2="82" stroke="#3a8063" stroke-width="3"/><line x1="710" y1="82" x2="750" y2="82" stroke="#3a8063" stroke-width="3"/>
+</svg>
+</div>
+
+<h3>Output information</h3>
+<ul>
+  <li>Crop and condition label, for example Tomato — Early Blight.</li>
+  <li>Confidence percentage and alternative candidate probabilities.</li>
+  <li>Severity: None/Healthy, Moderate, High or Severe.</li>
+  <li>Immediate action, chemical treatment, organic remedy and prevention guidance.</li>
+</ul>
+
+<h3>Fallback behavior</h3>
+<p>If model weights or PyTorch cannot be initialized, the module retains a heuristic fallback. It converts the image to 64 × 64 RGB pixels and estimates whether a high proportion of pixels are greenish. A high green ratio produces a healthy Tomato result; otherwise it creates an Early Blight result. This permits demo and low-connectivity usage but is not presented as an authoritative field diagnosis.</p>
+<div class="box warning"><strong>Safety boundary:</strong> displayed treatment information should be used with caution and verified against the crop, label instructions and local agricultural guidance.</div>
+</div>
+
+<div class="section">
+<h2>8. Mandi Price and Arbitrage Intelligence</h2>
+<h3>Dataset and startup process</h3>
+<p>The mandi sub-app loads <code>AIML/mandi_intelligence/dataset/commodity_price.csv</code>, filters and processes recent records, prepares temporal features and trains a separate XGBoost model for sufficiently populated mandi-crop combinations. Pretrained <code>.pkl</code> models exist for Ahmedabad, Mehsana and Rajkot, covering Cotton, Onion and Wheat combinations.</p>
+
+<h3>Spatial arbitrage</h3>
+<p>Spatial arbitrage answers: “Where should I sell today?” The engine compares all available mandi options at the latest data date and ranks net profit.</p>
+<pre>
+Gross Revenue = Price per kg × Quantity
+Transport Cost = Distance × ₹5/km
+Storage Cost = Waiting days × Quantity × ₹0.50/kg/day
+Perishability Cost = Waiting days × perishability factor × Gross Revenue
+Traffic Cost = Traffic congestion × perishability factor × Gross Revenue × 0.5
+Net Profit = Gross Revenue − (Transport + Storage + Perishability + Traffic)
+</pre>
+
+<h3>Temporal arbitrage</h3>
+<p>Temporal arbitrage answers: “Should I sell now or wait up to seven days?” The engine predicts future prices using lag features (1, 7 and 14 days), rolling averages, rolling standard deviation, price momentum and calendar/time features. It compares current and future scenarios after storage, spoilage and transport deductions.</p>
+
+<h3>Perishability factors</h3>
+<table>
+  <tr><th>Crop</th><th>Daily factor</th><th>Interpretation</th></tr>
+  <tr><td>Rice</td><td>0.008</td><td>Lowest modeled loss</td></tr>
+  <tr><td>Wheat</td><td>0.007</td><td>Low modeled loss</td></tr>
+  <tr><td>Maize</td><td>0.012</td><td>Low-to-medium loss</td></tr>
+  <tr><td>Groundnut</td><td>0.015</td><td>Medium loss</td></tr>
+  <tr><td>Soyabean</td><td>0.014</td><td>Medium loss</td></tr>
+  <tr><td>Potato</td><td>0.020</td><td>Medium perishability</td></tr>
+  <tr><td>Onion</td><td>0.030</td><td>Highest modeled loss</td></tr>
+</table>
+
+<h3>Distance handling</h3>
+<p><code>distance_calculator.py</code> receives farmer location data or coordinates and calculates the distance to candidate mandis. If live geocoding or coordinates are unavailable, the engine uses configured or fallback logic rather than blocking the full recommendation.</p>
+</div>
+
+<div class="section">
+<h2>9. Fertilizer Recommendation Engine</h2>
+<p><code>AIML/ml/fertilizer_router.py</code> generates district-aware NPK guidance. It is deterministic and rule-based rather than a neural network. It combines crop base recommendations with Gujarat district soil data and optional field variables.</p>
+
+<h3>Calculation sequence</h3>
+<ol>
+  <li>Normalize crop name and validate it against Wheat, Rice, Potato, Onion, Maize, Groundnut and Soybean/Soyabean.</li>
+  <li>Find the exact or partial district match in <code>gujarat_districts.csv</code>.</li>
+  <li>Copy the crop’s base N, P and K requirement per hectare.</li>
+  <li>Adjust phosphorus/potassium for soil pH.</li>
+  <li>Adjust NPK for black cotton, sandy, alluvial, red laterite or red sandy soils.</li>
+  <li>Adjust for NDVI/vegetation level and rainfall.</li>
+  <li>Adjust for irrigation ratio.</li>
+  <li>Scale total values to the farmer’s land area and round outputs.</li>
+  <li>Create a stage-wise application schedule and special crop notes.</li>
+</ol>
+
+<h3>Base NPK examples</h3>
+<table>
+  <tr><th>Crop</th><th>N kg/ha</th><th>P kg/ha</th><th>K kg/ha</th></tr>
+  <tr><td>Wheat</td><td>120</td><td>60</td><td>40</td></tr>
+  <tr><td>Rice</td><td>100</td><td>50</td><td>50</td></tr>
+  <tr><td>Potato</td><td>180</td><td>80</td><td>100</td></tr>
+  <tr><td>Onion</td><td>100</td><td>50</td><td>60</td></tr>
+  <tr><td>Maize</td><td>150</td><td>75</td><td>40</td></tr>
+  <tr><td>Groundnut</td><td>25</td><td>50</td><td>50</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>10. Government Schemes and PMFBY Claims</h2>
+<h3>Scheme matching</h3>
+<p><code>scrapbot/src/scheme_matcher.py</code> loads <code>schemes_db.json</code>. A user profile supplies state and category (small or large farmer). Schemes whose scope is another state are excluded. Central and matching-state schemes receive scoring bonuses, and category tags add a 20-point score. Results are sorted highest score first.</p>
+<pre>
+Home-state or all-scope match
++100 for exact farmer state
++50 for Central scope
++20 for matching all_farmers or category tag
+Then sort by match_score descending
+</pre>
+
+<h3>PMFBY claim mechanism</h3>
+<p><code>scrapbot/src/claim_generator.py</code> creates a PDF with farmer, crop and incident details. <code>main.py</code> evaluates detected rainfall: rainfall above 100 mm sets risk to <code>CRITICAL</code> and loss to 85%; otherwise risk is <code>LOW</code> and loss is 10%. The endpoint can return:</p>
+<ul>
+  <li>Raw PDF bytes with <code>format=pdf</code>, recommended for browser download.</li>
+  <li>JSON with base64 PDF data and a public static URL.</li>
+</ul>
+<p>PDF responses include claim risk and loss headers such as <code>X-Claim-Risk</code> and <code>X-Claim-Loss</code>.</p>
+</div>
+
+<div class="section">
+<h2>11. Crop Yield Prediction</h2>
+<p>The yield module is a separate FastAPI service under <code>AIML/yield_service</code>, mounted at <code>/yield</code> in the unified API and on port 8002 when run independently.</p>
+
+<h3>Training</h3>
+<p><code>train.py</code> cleans data by keeping Tonnes production units and Hectare area units. It removes missing values and non-positive areas. The model uses a chronological split:</p>
+<table>
+  <tr><th>Partition</th><th>Crop years</th><th>Rows</th></tr>
+  <tr><td>Training</td><td>1997–2014</td><td>245,436</td></tr>
+  <tr><td>Validation</td><td>2015–2017</td><td>49,814</td></tr>
+  <tr><td>Test</td><td>2018–2020</td><td>36,403</td></tr>
+</table>
+
+<h3>Model design</h3>
+<ul>
+  <li>Target: <code>log1p(Yield)</code>, converted back through <code>expm1()</code>.</li>
+  <li>Features: State, District, Crop, Year, Season and Area.</li>
+  <li>OneHotEncoder for categorical features and passthrough for area.</li>
+  <li>XGBoost XGBRegressor with 650 estimators and controlled depth/regularization.</li>
+  <li>The deployed artifact is retrained over all historical cleaned rows after evaluation.</li>
+</ul>
+
+<h3>Recorded test metrics</h3>
+<table>
+  <tr><th>Metric</th><th>Value</th></tr>
+  <tr><td>Total cleaned rows</td><td>331,653</td></tr>
+  <tr><td>Test MAE</td><td>1.9793 tonnes/hectare</td></tr>
+  <tr><td>Test RMSE</td><td>15.7076 tonnes/hectare</td></tr>
+  <tr><td>Test raw R²</td><td>0.3584</td></tr>
+  <tr><td>Test log-scale R²</td><td>0.8189</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>12. Weather, Voice and Translation</h2>
+<h3>Weather</h3>
+<p><code>client/src/lib/farmWeather.js</code> creates a farm weather bundle using registered location or fallback context and retrieves forecasts from weather providers. The dashboard presents current conditions and crop-relevant indicators.</p>
+
+<h3>Voice assistant</h3>
+<p><code>VoiceAssistantWidget.jsx</code> uses browser speech technologies where supported. It recognizes navigation concepts and dispatches <code>cropwise:navigate</code> events. <code>Dashboard.jsx</code> listens for these events and changes the active tab.</p>
+
+<h3>Translation</h3>
+<p><code>TranslationProvider.jsx</code>, <code>TranslateMenu.jsx</code> and <code>GoogleTranslateWidget.jsx</code> add the Google Translate interface and language switching. The project targets English, Hindi, Gujarati and additional Indian languages. Translation availability depends on browser/network support.</p>
+
+<h3>Vite API routing</h3>
+<table>
+  <tr><th>Frontend route</th><th>Rewritten target</th></tr>
+  <tr><td><code>/mandi-api</code></td><td>Unified API root</td></tr>
+  <tr><td><code>/disease-api</code></td><td><code>/disease</code></td></tr>
+  <tr><td><code>/schemes-api</code></td><td><code>/schemes</code></td></tr>
+  <tr><td><code>/yield-api</code></td><td><code>/yield</code></td></tr>
+  <tr><td><code>/tts-api</code></td><td><code>/tts/speak</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>13. Mobile Application</h2>
+<p>The mobile application is an Expo SDK 50 / React Native app using AsyncStorage for local registration data and Supabase support. It exposes an instant demo-farmer mode and a tabbed dashboard.</p>
+
+<h3>Likely source layout</h3>
+<pre>
+mobile/
+├── App.js
+├── app.config.js
+├── app.json
+├── package.json
+├── babel.config.js
+├── eas.json
+├── assets/
+└── src/
+    ├── theme.js
+    ├── navigation/AppNavigator.js
+    ├── context/AuthContext.js
+    ├── screens/
+    │   ├── LoginScreen.js
+    │   ├── RegistrationScreen.js
+    │   └── DashboardScreen.js
+    ├── components/
+    │   └── DiseaseScanTab.js
+    └── lib/
+        ├── api.js
+        ├── supabase.js
+        └── registration.js
+</pre>
+
+<h3>User flow</h3>
+<ol>
+  <li>Open Expo app or web build.</li>
+  <li>Sign in with mobile number or enter demo-farmer mode.</li>
+  <li>Complete profile/registration if not cached.</li>
+  <li>Open one of the dashboard tabs.</li>
+  <li>Take or select a leaf photo for disease diagnosis, or use preset sample images.</li>
+  <li>Upload through React Native <code>FormData</code> to the dynamic API origin.</li>
+</ol>
+
+<h3>Mobile API origin</h3>
+<p><code>src/lib/api.js</code> resolves the backend dynamically to support Expo web, local development and physical-device testing. This avoids hardcoding a desktop-only <code>localhost</code> address for mobile devices.</p>
+</div>
+
+<div class="section">
+<h2>14. SAR Satellite Pipeline</h2>
+<p>The SAR pipeline is independent of the main HTTP application. It reads field polygons from PostgreSQL/PostGIS and evaluates Sentinel-1 SAR observations through Google Earth Engine.</p>
+
+<h3>Processing sequence</h3>
+<ol>
+  <li><code>bootstrap_db.py</code> enables PostGIS and creates <code>farmers</code>, <code>fields</code> and <code>sar_features</code> structures.</li>
+  <li><code>worker.py</code> fetches field geometries through <code>db.py</code>.</li>
+  <li><code>gee_client.py</code> requests VV and VH mean backscatter for current and previous lookback windows.</li>
+  <li><code>feature_extractor.py</code> calculates 7-day VV and VH deltas.</li>
+  <li><code>anomaly_detection.py</code> applies moisture and flood rules.</li>
+  <li>The worker writes one feature row per field and date.</li>
+</ol>
+
+<h3>Anomaly rules</h3>
+<table>
+  <tr><th>Feature</th><th>Rule</th><th>Result</th></tr>
+  <tr><td>VV delta</td><td>&gt; configured threshold</td><td>Moisture high</td></tr>
+  <tr><td>VV delta</td><td>&lt; negative configured threshold</td><td>Moisture low</td></tr>
+  <tr><td>VV/VH delta</td><td>Within threshold</td><td>Moisture normal</td></tr>
+  <tr><td>Flood</td><td>VV &lt; −18 dB and VH &lt; −22 dB</td><td><code>flood_flag=true</code></td></tr>
+</table>
+
+<h3>SAR configuration</h3>
+<p><code>config.py</code> reads database URL, SSL mode, lookback, scale, moisture threshold, GEE enablement and logging. Typical values are a 10 m scale, 90-day lookback and 1.5 dB threshold.</p>
+</div>
+
+<div class="section">
+<h2>15. API and Routing Reference</h2>
+<h3>Unified API endpoints</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>GET</td><td class="endpoint">/health</td><td>Master API health</td></tr>
+  <tr><td>GET</td><td class="endpoint">/</td><td>Service information and module links</td></tr>
+  <tr><td>GET</td><td class="endpoint">/docs</td><td>Swagger interactive documentation</td></tr>
+  <tr><td>GET</td><td class="endpoint">/mandis</td><td>Available mandi list/root alias</td></tr>
+  <tr><td>POST</td><td class="endpoint">/response</td><td>Mandi recommendation alias</td></tr>
+  <tr><td>POST</td><td class="endpoint">/respond</td><td>Farmer sale feedback alias</td></tr>
+  <tr><td>GET</td><td class="endpoint">/api/fertilizer/recommend</td><td>NPK and crop schedule</td></tr>
+  <tr><td>POST</td><td class="endpoint">/disease/predict</td><td>Multipart leaf diagnosis</td></tr>
+  <tr><td>GET</td><td class="endpoint">/disease/health</td><td>Disease model status</td></tr>
+  <tr><td>POST</td><td class="endpoint">/schemes/api/v1/schemes/recommend</td><td>Government scheme matching</td></tr>
+  <tr><td>POST</td><td class="endpoint">/schemes/api/v1/claims/generate</td><td>PMFBY claim JSON/PDF</td></tr>
+  <tr><td>GET</td><td class="endpoint">/yield/health</td><td>Yield service health</td></tr>
+  <tr><td>GET</td><td class="endpoint">/yield/metadata</td><td>Metrics and known categorical values</td></tr>
+  <tr><td>POST</td><td class="endpoint">/yield/predict</td><td>Crop yield estimate</td></tr>
+</table>
+
+<h3>Example mandi request</h3>
+<pre>
+{
+  "crop": "Onion",
+  "quantity": 1000,
+  "farmer_location": "Ahmedabad",
+  "latitude": 23.0225,
+  "longitude": 72.5714
+}
+</pre>
+
+<h3>Example fertilizer request</h3>
+<pre>
+GET /api/fertilizer/recommend
+    ?crop=wheat&amp;season=rabi&amp;land_size_ha=2
+    &amp;district=Ahmedabad&amp;ndvi=0.65&amp;rainfall=750
+</pre>
+
+<h3>Example yield request</h3>
+<pre>
+POST /yield/predict
+{
+  "state": "Gujarat",
+  "district": "Ahmedabad",
+  "crop": "Wheat",
+  "year": "2020-21",
+  "season": "Rabi",
+  "area": 2.5
+}
+</pre>
+</div>
+
+<div class="section">
+<h2>16. Running, Building and Deployment</h2>
+<h3>Local startup</h3>
+<pre>
+cd E:\Capstone_Project\CP
+npm install
+npm run dev
+</pre>
+<p><code>npm run dev</code> uses Concurrently to start:</p>
+<table>
+  <tr><th>Service</th><th>Command</th><th>URL</th></tr>
+  <tr><td>Web client</td><td><code>npm run dev:client</code></td><td>http://localhost:5173</td></tr>
+  <tr><td>Unified API</td><td><code>npm run dev:aiml</code></td><td>http://localhost:8001</td></tr>
+  <tr><td>Yield API</td><td><code>npm run dev:yield</code></td><td>http://localhost:8002</td></tr>
+</table>
+
+<h3>Manual startup alternatives</h3>
+<pre>
+cd CP\client
+npm install
+npm run dev
+
+cd CP\AIML
+python -m uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+
+cd CP\AIML\yield_service
+python -m uvicorn app:app --host 0.0.0.0 --port 8002 --reload
+</pre>
+
+<h3>Windows one-click script</h3>
+<p><code>run-servers.bat</code> opens separate terminal windows for the web client and unified API. It selects a virtual environment when <code>CropWise-Ai\venv</code> exists, otherwise uses <code>py</code>.</p>
+
+<h3>Build</h3>
+<pre>
+cd CP
+npm run build
+</pre>
+<p>The build invokes <code>cd client && npm run build</code> and writes the Vite output to <code>client/dist</code>.</p>
+
+<h3>Deployment model</h3>
+<ul>
+  <li>Deploy <code>client/</code> to Vercel or a static Node/Vite environment.</li>
+  <li>Deploy <code>AIML/</code> as a Python ASGI service using Uvicorn.</li>
+  <li>Set hosting environment variables rather than committing secrets.</li>
+  <li>Update frontend API proxy destinations to match the hosted unified API.</li>
+  <li>Deploy the SAR pipeline separately with PostgreSQL/PostGIS and Earth Engine credentials.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>17. Data, Security and Reliability</h2>
+<h3>Environment variables</h3>
+<table>
+  <tr><th>Variable</th><th>Area</th><th>Purpose</th></tr>
+  <tr><td><code>VITE_SUPABASE_URL</code></td><td>Web/mobile</td><td>Supabase project URL</td></tr>
+  <tr><td><code>VITE_SUPABASE_ANON_KEY</code></td><td>Web/mobile</td><td>Public client anon key</td></tr>
+  <tr><td><code>VITE_AIML_PROXY_TARGET</code></td><td>Vite</td><td>Backend proxy target</td></tr>
+  <tr><td><code>CROPWISE_DISEASE_MODEL</code></td><td>Disease API</td><td>Override Hugging Face model identifier</td></tr>
+  <tr><td><code>YIELD_ARTIFACT_DIR</code></td><td>Yield API</td><td>Override trained model directory</td></tr>
+  <tr><td><code>DATABASE_URL</code></td><td>SAR</td><td>PostgreSQL/PostGIS connection</td></tr>
+  <tr><td><code>ENABLE_GEE</code></td><td>SAR</td><td>Enable live Google Earth Engine</td></tr>
+</table>
+
+<h3>Security considerations</h3>
+<ul>
+  <li>Do not commit Supabase service-role keys or Earth Engine credentials.</li>
+  <li>The provided registration SQL enables RLS but uses broad <code>Allow all</code> policies; production deployments should replace these with authenticated farmer and officer policies.</li>
+  <li>The Aadhaar field is sensitive personal data and should be encrypted or limited to authorized workflows in production.</li>
+  <li>Upload limits and MIME validation are important for production disease endpoints.</li>
+  <li>CORS is an origin policy, not authentication. Secure APIs with proper access tokens for sensitive operations.</li>
+</ul>
+
+<h3>Reliability mechanisms</h3>
+<ul>
+  <li>Optional module loading prevents one unavailable service from crashing the master API.</li>
+  <li>Vite proxying centralizes browser API routing.</li>
+  <li>Local storage/demo fallback keeps the UI usable without cloud configuration.</li>
+  <li>Heuristic disease fallback maintains a response during model startup.</li>
+  <li>Version and startup warnings in XGBoost/scikit-learn indicate artifact compatibility should be monitored.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>18. Testing and Current Status</h2>
+<h3>Backend test files</h3>
+<table>
+  <tr><th>File</th><th>Coverage</th></tr>
+  <tr><td><code>AIML/test_unified_api.py</code></td><td>Unified module routing and core API behavior</td></tr>
+  <tr><td><code>AIML/test_api_e2e.py</code></td><td>End-to-end API requests</td></tr>
+  <tr><td><code>AIML/test_dynamic_inputs.py</code></td><td>Dynamic fertilizer/Mandi input handling</td></tr>
+  <tr><td><code>AIML/yield_service/test_api.py</code></td><td>Yield API requests and output shape</td></tr>
+  <tr><td><code>AIML/mandi_intelligence/test_models.py</code></td><td>Mandi model behavior</td></tr>
+  <tr><td><code>AIML/mandi_intelligence/test_api_connection.py</code></td><td>External/API connectivity</td></tr>
+  <tr><td><code>AIML/mandi_intelligence/test_real_data_load.py</code></td><td>Real commodity data loading</td></tr>
+</table>
+
+<h3>Current local verification</h3>
+<div class="box"><strong>Verified successfully:</strong> root web client, unified API and yield API all return HTTP 200 on local startup. The web app opens at <code>http://localhost:5173</code>; unified API Swagger is at <code>http://localhost:8001/docs</code>; yield service is at <code>http://localhost:8002</code>.</div>
+<p>Startup logs showed scikit-learn/XGBoost pickle version warnings for some models. These warnings indicate cross-version compatibility and may require retraining artifacts with the deployed library versions before production release.</p>
+
+<h3>Known operational considerations</h3>
+<ul>
+  <li>Supabase credentials are optional for demo behavior but required for persistent shared identity/data.</li>
+  <li>Weather and translation features depend on external network and provider availability.</li>
+  <li>Hugging Face disease weights may require an initial download or can fall back heuristically.</li>
+  <li>Yield metrics show strong log-scale fit but materially lower raw R²; results should include uncertainty and should not replace agronomist or extension-advisor judgment.</li>
+  <li>The SAR pipeline is separate and requires live GEE authentication and PostGIS setup.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>CropWise is a complete proof-of-concept and field-oriented decision platform: React and Expo clients collect farmer context and present recommendations, FastAPI coordinates independent ML/rule modules, Supabase/PostgreSQL stores identity and profile data, and optional SAR processing adds satellite field signals. The modular structure allows web and mobile users to consume the same API, while each analytical feature can be scaled or replaced independently.</p>
+
+<div class="footer-note">Generated technical report - CropWise / BeejRakshak - 1 December 2026</div>
+</div>
+
+</body>
+</html>

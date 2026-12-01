@@ -61,12 +61,12 @@ def health() -> dict:
     }
 
 
-@app.get("/yield/metadata")
+@app.get("/metadata")
 def metadata() -> dict:
     return {"metrics": metrics, "known_values": known_values}
 
 
-@app.post("/yield/predict")
+@app.post("/predict")
 def predict(request: YieldPredictionRequest) -> dict:
     row = pd.DataFrame(
         [{

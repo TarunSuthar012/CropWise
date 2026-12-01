@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from PIL import Image
+from starlette.concurrency import run_in_threadpool
 
 logger = logging.getLogger(__name__)
 
@@ -180,63 +181,6 @@ def _treatment_for(condition: str) -> Dict[str, str]:
         }
 
 
-def _simulate_classification(image: Image.Image) -> List[Dict[str, Any]]:
-    """Heuristic fallback when ViT weights are downloading or PyTorch is not available."""
-    try:
-        rgb_im = image.convert("RGB").resize((64, 64))
-        pixels = list(rgb_im.getdata())
-        total = len(pixels)
-        greenish = sum(1 for r, g, b in pixels if g > r * 1.1 and g > b * 1.1)
-        green_ratio = greenish / total
-    except Exception:
-        green_ratio = 0.5
-
-    if green_ratio > 0.55:
-        primary_crop = "Tomato"
-        primary_condition = "Healthy"
-        confidence = round(88.0 + green_ratio * 10, 1)
-        alt1 = ("Tomato", "Early Blight", 5.2)
-        alt2 = ("Potato", "Healthy", 3.8)
-    else:
-        primary_crop = "Tomato"
-        primary_condition = "Early Blight"
-        confidence = round(84.0 + (1 - green_ratio) * 12, 1)
-        alt1 = ("Tomato", "Late Blight", 8.4)
-        alt2 = ("Potato", "Early Blight", 4.5)
-
-    primary_treatment = _treatment_for(primary_condition)
-    formatted = [
-        {
-            "label": f"{primary_crop}___{primary_condition.replace(' ', '_')}",
-            "crop": primary_crop,
-            "condition": primary_condition,
-            "confidence": min(confidence, 97.5),
-            "severity": primary_treatment["severity"],
-            "advice": _advice_for(primary_condition),
-            "treatment": primary_treatment,
-        },
-        {
-            "label": f"{alt1[0]}___{alt1[1].replace(' ', '_')}",
-            "crop": alt1[0],
-            "condition": alt1[1],
-            "confidence": alt1[2],
-            "severity": _treatment_for(alt1[1])["severity"],
-            "advice": _advice_for(alt1[1]),
-            "treatment": _treatment_for(alt1[1]),
-        },
-        {
-            "label": f"{alt2[0]}___{alt2[1].replace(' ', '_')}",
-            "crop": alt2[0],
-            "condition": alt2[1],
-            "confidence": alt2[2],
-            "severity": _treatment_for(alt2[1])["severity"],
-            "advice": _advice_for(alt2[1]),
-            "treatment": _treatment_for(alt2[1]),
-        },
-    ]
-    return formatted
-
-
 def get_classifier():
     global _pipeline, _load_error
     if _pipeline is not None:
@@ -288,15 +232,16 @@ def classify_image(image: Image.Image, top_k: int = 5) -> List[Dict[str, Any]]:
             )
         return formatted
     except Exception as exc:
-        logger.warning("ViT classification unavailable (%s); using intelligent fallback", exc)
-        return _simulate_classification(image)
+        raise RuntimeError(
+            "Disease model is unavailable. Please try again when the service is ready."
+        ) from exc
 
 
 @router.get("/health")
 def disease_health():
     ready = _pipeline is not None
     return {
-        "status": "ok" if ready or not _load_error else "error",
+        "status": "ready" if ready else "unavailable" if _load_error else "not_loaded",
         "module": "cropwise_ai_disease",
         "model": MODEL_NAME,
         "loaded": ready,
@@ -322,7 +267,7 @@ async def predict_disease(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=f"Could not read image: {exc}") from exc
 
     try:
-        predictions = classify_image(image)
+        predictions = await run_in_threadpool(classify_image, image)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:
@@ -333,6 +278,16 @@ async def predict_disease(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Model returned no predictions.")
 
     top = predictions[0]
+    confidence_threshold = float(os.environ.get("CROPWISE_DISEASE_CONFIDENCE", "70"))
+    if top["confidence"] < confidence_threshold:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "LOW_CONFIDENCE",
+                "message": "Not sufficiently confident. Please consult an agricultural expert.",
+                "confidence": top["confidence"],
+            },
+        )
     return {
         "status": "success",
         "model": MODEL_NAME,

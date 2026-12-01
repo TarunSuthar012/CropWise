@@ -54,7 +54,6 @@ function buildFormFromProfile(source, session) {
   return {
     farmer_name: source?.farmer_name || session?.name || '',
     mobile: source?.mobile || session?.mobile || '',
-    aadhaar: source?.aadhaar || '',
     preferred_language: source?.preferred_language || '',
     village: source?.village || '',
     district: source?.district || '',
@@ -87,7 +86,6 @@ export default function Profile({ session, onSignOut, onProfileUpdated }) {
   const update = (key, value) => setForm((f) => ({ ...f, [key]: value }))
 
   const mobileOnly = (v) => v.replace(/\D/g, '').slice(0, 10)
-  const aadhaarNumericOnly = (v) => v.replace(/\D/g, '').slice(0, 12)
   const landAreaNumeric = (v) => v.replace(/[^\d.]/g, '').slice(0, 10)
 
   const mobileError =
@@ -216,7 +214,6 @@ export default function Profile({ session, onSignOut, onProfileUpdated }) {
     const payload = {
       farmer_name: form.farmer_name.trim() || null,
       mobile: form.mobile.trim() || null,
-      aadhaar: form.aadhaar || '',
       preferred_language: form.preferred_language || null,
       village: form.village.trim() || null,
       district: form.district.trim() || null,
@@ -367,17 +364,6 @@ export default function Profile({ session, onSignOut, onProfileUpdated }) {
               )}
             </div>
 
-            <div>
-              <Label>Aadhaar number</Label>
-              <input
-                type="text"
-                inputMode="numeric"
-                value={form.aadhaar}
-                onChange={(e) => update('aadhaar', aadhaarNumericOnly(e.target.value))}
-                maxLength={12}
-                className="input-field"
-              />
-            </div>
 
             <div>
               <Label required>Preferred language</Label>

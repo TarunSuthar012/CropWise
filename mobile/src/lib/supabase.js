@@ -70,6 +70,7 @@ export async function setLocalSession(farmer) {
       id: farmer.id,
       name: farmer.name,
       mobile: farmer.mobile,
+      role: farmer.role === 'officer' ? 'officer' : 'farmer',
     }),
   )
 }

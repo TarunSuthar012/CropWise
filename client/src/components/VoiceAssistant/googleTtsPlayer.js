@@ -60,7 +60,6 @@ function ttsFetchUrls(text, language) {
   return [
     `/tts-google?ie=UTF-8&client=gtx&tl=${lang}&q=${q}`,
     `/tts-google?ie=UTF-8&client=tw-ob&tl=${lang}&q=${q}`,
-    `/tts-api?lang=${lang}&q=${q}`,
   ];
 }
 

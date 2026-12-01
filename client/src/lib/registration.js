@@ -11,7 +11,6 @@ const REGISTRATION_TABLE = 'registrations'
 const COLUMNS = {
   user_id: 'user_id',
   farmer_name: 'farmer_name',
-  aadhaar: 'aadhaar',
   mobile: 'mobile',
   preferred_language: 'preferred_language',
   village: 'village',
@@ -84,7 +83,6 @@ export async function saveRegistration(userId, data) {
   const row = {
     [COLUMNS.user_id]: userId,
     [COLUMNS.farmer_name]: data.farmerName ?? null,
-    [COLUMNS.aadhaar]: data.aadhaar ?? '',
     [COLUMNS.mobile]: data.mobile ?? null,
     [COLUMNS.preferred_language]: data.preferredLanguage ?? null,
     [COLUMNS.village]: data.village ?? null,

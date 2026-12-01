@@ -10,7 +10,11 @@
 
   const INCIDENT_TYPES = ['Flood', 'Drought', 'Hailstorm', 'Cyclone', 'Pest Attack', 'Unseasonal Rain']
 
-  const BACKEND_ORIGIN = (import.meta.env.VITE_BACKEND_ORIGIN || '').replace(/\/$/, '')
+  const BACKEND_ORIGIN = (
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_BACKEND_ORIGIN ||
+    ''
+  ).replace(/\/$/, '')
   // Use the Vite proxy path '/schemes-api' in dev (rewritten to '/schemes' on backend).
   // In production with VITE_BACKEND_ORIGIN set, fall back to the full backend URL.
   const schemesBase = BACKEND_ORIGIN ? BACKEND_ORIGIN + '/schemes' : '/schemes-api'
@@ -59,7 +63,7 @@
     const [showClaimForm, setShowClaimForm] = useState(false)
     const [claimForm, setClaimForm] = useState({
       farmerName: profile?.farmer_name || '',
-      uid: profile?.aadhaar || '',
+      uid: '',
       location: profile?.village || '',
       bankAcc: '',
       crop: profile?.primary_crop || '',
@@ -113,7 +117,6 @@
       setClaimForm(prev => ({
         ...prev,
         farmerName: profile.farmer_name || prev.farmerName,
-        uid: profile.aadhaar || prev.uid,
         location: profile.village || prev.location,
         crop: profile.primary_crop || prev.crop,
         area: profile.land_area || prev.area,
@@ -232,7 +235,7 @@
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold mt-1">Government Schemes & Insurance Claims</h2>
             <p className="text-indigo-100/70 text-xs sm:text-sm mt-2 max-w-xl">
-              Discover schemes you're eligible for based on your farm profile, and file crop insurance claims with AI-verified damage assessment — all in one place.
+              Discover schemes eligible for your farm profile and prepare a clearly marked crop-insurance claim draft — all in one place.
             </p>
             <div className="flex flex-wrap gap-3 sm:gap-4 mt-4">
               <span className="text-indigo-200/80 text-[10px] sm:text-xs flex items-center gap-1.5">
@@ -423,8 +426,8 @@
                 📋
               </div>
               <div>
-                <h3 className="font-bold text-stone-800">File Insurance Claim (PMFBY)</h3>
-                <p className="text-xs text-stone-400 mt-0.5">AI-verified damage assessment with instant PDF generation</p>
+                <h3 className="font-bold text-stone-800">Prepare PMFBY Claim Draft</h3>
+                <p className="text-xs text-stone-400 mt-0.5">Reference estimate and PDF preparation — not an insurer-approved claim</p>
               </div>
             </div>
             <svg
@@ -449,8 +452,8 @@
                       <div className="flex items-center gap-2">
                         <span className="text-2xl">{claimResult.ai_assessment?.risk_level === 'CRITICAL' ? '🔴' : '🟢'}</span>
                         <div>
-                          <p className="font-extrabold text-stone-800 text-lg">AI Assessment Complete</p>
-                          <p className="text-xs text-stone-500">Claim generated successfully</p>
+                          <p className="font-extrabold text-stone-800 text-lg">Draft Assessment Prepared</p>
+                          <p className="text-xs text-stone-500">Not approved by an insurer</p>
                         </div>
                       </div>
                     </div>
@@ -557,9 +560,9 @@
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-stone-500 mb-1 block">Aadhaar / Farmer ID</label>
+                      <label className="text-[11px] font-semibold text-stone-500 mb-1 block">Farmer / Policy ID (optional)</label>
                       <input
-                        type="text" required value={claimForm.uid}
+                        type="text" value={claimForm.uid}
                         onChange={e => updateField('uid', e.target.value)}
                         className="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
                       />
@@ -663,7 +666,7 @@
                     </div>
                   </div>
                   <p className="text-[10px] text-stone-400 mt-2 italic">
-                    AI will assess risk level and estimate crop loss based on rainfall data. Claims with rainfall &gt; 100mm are flagged as CRITICAL.
+                    This creates a draft reference estimate only. Rainfall does not determine insurer-approved crop loss.
                   </p>
                 </div>
 
@@ -676,14 +679,14 @@
                   {claimLoading ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                      Generating claim...
+                      Preparing draft...
                     </>
                   ) : (
                     <>
                       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      Generate AI-Verified Claim
+                      Generate Draft PDF
                     </>
                   )}
                 </button>

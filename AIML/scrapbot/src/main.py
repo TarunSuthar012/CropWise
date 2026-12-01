@@ -53,13 +53,13 @@ async def create_claim(
     format: str = Query("json", description='Use "pdf" to return raw PDF bytes (best for download).'),
 ):
     try:
-        # Simple Logic: If rain > 100mm, it's a valid claim
+        # DRAFT ONLY: rainfall is not an insurer loss determination.
         try:
             rain_mm = float(request.incident.get("detected_rainfall_mm", 0) or 0)
         except (TypeError, ValueError):
             rain_mm = 0.0
-        loss_percent = "85%" if rain_mm > 100 else "10%"
-        risk_level = "CRITICAL" if rain_mm > 100 else "LOW"
+        loss_percent = "Reference: 85%" if rain_mm > 100 else "Reference: 10%"
+        risk_level = "REFERENCE: CRITICAL" if rain_mm > 100 else "REFERENCE: LOW"
 
         damage_report = {
             "type": request.incident.get('type', 'Unknown'),

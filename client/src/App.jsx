@@ -100,7 +100,9 @@ function App() {
                 ? <Navigate to="/login" replace />
                 : !registrationComplete
                   ? <Navigate to="/registration" replace />
-                  : <OfficerView session={session} onSignOut={signOut} />
+                  : session.role !== 'officer'
+                    ? <Navigate to="/dashboard" replace />
+                    : <OfficerView session={session} onSignOut={signOut} />
             }
           />
 

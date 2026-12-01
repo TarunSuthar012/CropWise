@@ -21,6 +21,7 @@ BASE_NPK_PER_HA: Dict[str, Dict[str, float]] = {
     "groundnut": {"N": 25.0, "P": 50.0, "K": 50.0},
     "soybean": {"N": 30.0, "P": 60.0, "K": 40.0},
     "soyabean": {"N": 30.0, "P": 60.0, "K": 40.0},
+    "cotton": {"N": 120.0, "P": 60.0, "K": 60.0},
 }
 
 DISPLAY_CROP_NAMES: Dict[str, str] = {
@@ -32,6 +33,7 @@ DISPLAY_CROP_NAMES: Dict[str, str] = {
     "groundnut": "Groundnut",
     "soybean": "Soybean",
     "soyabean": "Soyabean",
+    "cotton": "Cotton",
 }
 
 SPECIAL_NOTES: Dict[str, str] = {

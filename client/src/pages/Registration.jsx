@@ -65,7 +65,6 @@ export default function Registration({ session, onComplete, onSignOut }) {
   const [form, setForm] = useState({
     farmerName: session?.name || '',
     mobile: session?.mobile || '',
-    aadhaar: '',
     preferredLanguage: '',
     village: '',
     district: '',
@@ -83,7 +82,6 @@ export default function Registration({ session, onComplete, onSignOut }) {
   const update = (key, value) => setForm((f) => ({ ...f, [key]: value }))
 
   const mobileOnly = (v) => v.replace(/\D/g, '').slice(0, 10)
-  const aadhaarNumericOnly = (v) => v.replace(/\D/g, '').slice(0, 12)
   const landAreaNumeric = (v) => v.replace(/[^\d.]/g, '').slice(0, 10)
 
   const mobileError =
@@ -98,7 +96,6 @@ export default function Registration({ session, onComplete, onSignOut }) {
     let filled = 0
     let total = 10
     if (form.farmerName.trim()) filled++
-    if (form.aadhaar.length === 12) filled++
     if (form.preferredLanguage) filled++
     if (form.village?.trim()) filled++
     if (form.district?.trim()) filled++
@@ -112,8 +109,6 @@ export default function Registration({ session, onComplete, onSignOut }) {
 
   function getValidationErrors() {
     const errs = []
-    if (!form.aadhaar.trim()) errs.push('Aadhaar number is required.')
-    else if (form.aadhaar.length !== 12) errs.push('Aadhaar must be 12 digits.')
     if (!INDIAN_MOBILE_REGEX.test(form.mobile)) {
       errs.push('Enter a valid 10-digit Indian mobile number starting with 6-9.')
     }
@@ -334,16 +329,6 @@ export default function Registration({ session, onComplete, onSignOut }) {
                     />
                   </div>
                   <div>
-                    <Label required>Aadhaar number</Label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      value={form.aadhaar}
-                      onChange={(e) => update('aadhaar', aadhaarNumericOnly(e.target.value))}
-                      placeholder="12-digit Aadhaar number"
-                      maxLength={12}
-                      className="input-field"
-                    />
                     <p className="mt-2 text-xs text-stone-400 flex items-center gap-1.5">
                       <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v.01M12 12a1.5 1.5 0 001.11-2.5A1.5 1.5 0 0012 8.5 1.5 1.5 0 0010.89 9.5 1.5 1.5 0 0012 12z" />

@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchFarmWeatherBundle } from "../lib/farmWeather";
-const mandiBase = import.meta.env.VITE_MANDI_API_BASE || "/mandi-api";
+const mandiBase =
+  (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "") ||
+  import.meta.env.VITE_MANDI_API_BASE ||
+  "/mandi-api";
 
 /* ── Crop list with Emojis ── */
 const CROP_OPTIONS = [
@@ -11,6 +14,7 @@ const CROP_OPTIONS = [
   { value: "Maize",     emoji: "🌽", gradient: "from-yellow-500 to-amber-600" },
   { value: "Groundnut", emoji: "🥜", gradient: "from-orange-500 to-amber-700" },
   { value: "Soybean",   emoji: "🫘", gradient: "from-lime-500 to-emerald-700" },
+  { value: "Cotton",    emoji: "🌿", gradient: "from-white to-emerald-500" },
 ];
 
 const SEASON_OPTIONS = [

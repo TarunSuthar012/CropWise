@@ -39,6 +39,7 @@ export async function localSignUp(name, mobile) {
     id: crypto.randomUUID(),
     name,
     mobile,
+    role: 'farmer',
     created_at: new Date().toISOString(),
   }
   saveFarmers([...farmers, farmer])
@@ -71,7 +72,6 @@ export async function localSaveRegistration(userId, data) {
   const row = {
     user_id: userId,
     farmer_name: data.farmerName ?? null,
-    aadhaar: data.aadhaar ?? '',
     mobile: data.mobile ?? null,
     preferred_language: data.preferredLanguage ?? null,
     village: data.village ?? null,

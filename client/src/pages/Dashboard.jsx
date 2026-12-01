@@ -228,7 +228,7 @@ export default function Dashboard({ session, onSignOut }) {
           </div>
 
           {/* Switch to Officer / FPO View button */}
-          <button
+          {session?.role === 'officer' && <button
             type="button"
             onClick={() => navigate("/officer-view")}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700 text-xs font-bold transition-all shadow-sm hover:shadow-md shrink-0 active:scale-95"
@@ -239,7 +239,7 @@ export default function Dashboard({ session, onSignOut }) {
             <span className="hidden sm:inline">Switch to</span>
             <span>Officer View</span>
             <span className="text-indigo-200 font-normal">→</span>
-          </button>
+          </button>}
 
           {/* Notification bell */}
           <button
@@ -2194,7 +2194,11 @@ function MandiTab({ profile }) {
   const [recommendation, setRecommendation] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const mandiBase = (import.meta.env.VITE_MANDI_API_BASE || "/mandi-api").replace(
+  const mandiBase = (
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_MANDI_API_BASE ||
+    "/mandi-api"
+  ).replace(
     /\/$/,
     "",
   );

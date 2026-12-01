@@ -45,7 +45,7 @@ class ArbitrageEngine:
     
     # Constants as class variables (as specified in requirements)
     FUEL_COST_PER_KM = 5.0  # ₹5 per km
-    STORAGE_COST_PER_KG_DAY = 0.50  # ₹0.50 per kg per day
+    STORAGE_COST_PER_KG_DAY = 0.05  # ₹0.05 per kg per day
     
     def __init__(self, price_predictor=None):
         """
@@ -66,6 +66,7 @@ class ArbitrageEngine:
             'Maize': 0.012,      # Low-medium perishability
             'Groundnut': 0.015,  # Medium perishability
             'Soyabean': 0.014,   # Medium perishability
+            'Cotton': 0.006,      # Low perishability
         }
     
     def calculate_net_profit(

@@ -55,13 +55,13 @@ def generate_insurance_claim(farmer_data, crop_data, damage_report):
     pdf.add_field("Land Area (Ha):", crop_data.get("area", ""))
     pdf.ln(5)
 
-    # 3. AI Assessment
-    pdf.section_title("3. Incident & Damage Report (AI Verified)")
+    # 3. Draft incident assessment
+    pdf.section_title("3. Incident & Damage Report (DRAFT ESTIMATE)")
     pdf.add_field("Incident Type:", damage_report.get("type", ""))
     pdf.add_field("Date of Incident:", damage_report.get("date", ""))
     
     pdf.set_font('Arial', 'B', 10)
-    pdf.cell(50, 8, _fpdf_safe("AI Estimated Loss:"), 0, 0)
+    pdf.cell(50, 8, _fpdf_safe("Estimate for reference:"), 0, 0)
     pdf.set_text_color(255, 0, 0) # RED Text
     pdf.set_font('Arial', 'B', 12)
     pdf.cell(0, 8, _fpdf_safe(damage_report.get("loss_percentage", "")), 0, 1)
@@ -69,7 +69,8 @@ def generate_insurance_claim(farmer_data, crop_data, damage_report):
     pdf.set_text_color(0)
     pdf.set_font('Arial', '', 10)
     pdf.multi_cell(0, 8, _fpdf_safe(
-        f"Reason: Automated stations detected {damage_report.get('rainfall_mm', 0)}mm rain. Visual analysis confirms damage."
+        f"Input rain: {damage_report.get('rainfall_mm', 0)}mm. "
+        "This is a non-official reference estimate, not an insurer-approved loss assessment."
     ))
     pdf.ln(10)
 
@@ -78,12 +79,14 @@ def generate_insurance_claim(farmer_data, crop_data, damage_report):
     pdf.cell(0, 10, _fpdf_safe("Declaration:"), 0, 1)
     pdf.set_font('Arial', '', 9)
     pdf.multi_cell(0, 5, _fpdf_safe(
-        "I declare that the details above are true. Digitally signed via Voice Consent."
+        "DRAFT ONLY: I confirm the submitted details to the best of my knowledge. "
+        "This document is not an approved insurance claim."
+        "\nReport actual crop loss to the insurer and call 14447 within 72 hours of the incident."
     ))
     pdf.ln(10)
     
     pdf.cell(100, 10, _fpdf_safe(f"Signed: {farmer_data.get('name', '')}"), 0, 0)
-    pdf.cell(0, 10, _fpdf_safe("[ APPROVED ]"), 0, 1, 'R')
+    pdf.cell(0, 10, _fpdf_safe("[ DRAFT - NOT APPROVED ]"), 0, 1, 'R')
 
     abs_path = STATIC_DIR / f"Claim_{safe_uid}.pdf"
     pdf.output(str(abs_path))

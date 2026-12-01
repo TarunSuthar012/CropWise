@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from app import app
+from yield_service.app import app
 
 
 def test_health() -> None:
@@ -18,6 +18,6 @@ def test_prediction() -> None:
         "season": "Rabi",
         "area": 2.0,
     }
-    response = TestClient(app).post("/yield/predict", json=payload)
+    response = TestClient(app).post("/predict", json=payload)
     assert response.status_code == 200
     assert response.json()["predicted_yield"] >= 0

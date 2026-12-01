@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 
-const BACKEND_ORIGIN = (import.meta.env.VITE_BACKEND_ORIGIN || "").replace(/\/$/, "");
+const BACKEND_ORIGIN = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_BACKEND_ORIGIN ||
+  ""
+).replace(/\/$/, "");
 const diseaseBase = BACKEND_ORIGIN ? `${BACKEND_ORIGIN}/disease` : "/disease-api";
 
 const SAMPLE_LEAVES = [
